@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hábitos+ · creá hábitos, marcalos con un clic y seguí tu racha.">
+<meta name="theme-color" content="#13103f">
+<title>Hábitos+</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2313103f'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%232fff2f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#habitos">Ir a mis hábitos</a>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Hábitos+, ir al inicio">HÁBITOS<span>+</span></a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#inicio" data-sec="inicio">Crear</a>
+    <a href="#habitos" data-sec="habitos">Mis hábitos</a>
+    <a href="#mes" data-sec="mes">Tu mes</a>
+  </nav>
+  <div class="top-der">
+    <span id="fecha" class="fecha"></span>
+    <span id="estado" class="estado" title="Estado del servidor"><i></i><b>Conectando…</b></span>
+    <button type="button" id="tema" class="tema" aria-label="Cambiar a tema claro" title="Cambiar tema">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="luna" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============ INICIO: carrusel + formulario ============ -->
+<section class="hero" id="inicio" aria-label="Crear hábito">
+  <div class="slides" id="slides" aria-hidden="true"></div>
+
+  <form id="form" class="panel-form" novalidate>
+    <div class="pf-cab">
+      <h1 id="form-titulo">Crear hábito</h1>
+      <button type="button" id="cancelar" class="link" hidden>Cancelar edición</button>
+    </div>
+
+    <label for="nombre">Nombre del hábito</label>
+    <div class="campo-cont">
+      <input id="nombre" maxlength="60" placeholder="Ej. Leer 10 páginas" autocomplete="off" required>
+      <span class="cont" id="nombre-cont">0/60</span>
+    </div>
+
+    <div class="fila-2">
+      <div>
+        <label id="lbl-cat">Categoría</label>
+        <div class="dd" id="dd">
+          <button type="button" id="dd-btn" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-cat dd-btn"></button>
+          <div class="dd-panel" id="dd-panel" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div class="col-color">
+        <label for="cat-color">Color</label>
+        <input type="color" id="cat-color" disabled title="Color de la categoría elegida">
+      </div>
+    </div>
+    <small class="ayuda">El color pertenece a la categoría y se aplica a todos sus hábitos.</small>
+
+    <div class="dias-cab">
+      <label id="lbl-dias">Días</label>
+      <div class="presets" role="group" aria-label="Atajos de días">
+        <button type="button" data-preset="todos">Todos</button>
+        <button type="button" data-preset="semana">Lun a vie</button>
+        <button type="button" data-preset="finde">Fin de semana</button>
+      </div>
+    </div>
+    <div id="dias" class="dias" role="group" aria-labelledby="lbl-dias"></div>
+
+    <label for="nota">Nota <span class="opc">(opcional)</span></label>
+    <textarea id="nota" rows="2" maxlength="120" placeholder="Un detalle que te ayude a cumplirlo."></textarea>
+
+    <p id="err" class="err" role="alert"></p>
+    <button class="btn-prim" id="guardar" type="submit">Agregar hábito</button>
+  </form>
+
+  <div class="hero-pie">
+    <div class="atajos">
+      <a href="#habitos" class="atajo"><b>Ver hábitos</b><span id="at-hab">Tu lista de hoy</span></a>
+      <a href="#mes" class="atajo"><b>Ver avances</b><span id="at-mes">Cómo vas este mes</span></a>
+      <button type="button" class="atajo" id="btn-cat"><b>Categorías</b><span>Colores y nombres</span></button>
+    </div>
+    <div class="puntos" id="puntos" role="tablist" aria-label="Imágenes"></div>
+  </div>
+</section>
+
+<!-- ============ HÁBITOS ============ -->
+<section id="habitos" class="seccion">
+  <div class="sec-cab">
+    <h2 class="titulo">Tus hábitos</h2>
+    <div class="hoy-box" id="hoy-box">
+      <div class="hoy-txt"><b id="hoy-n">0 de 0</b><span id="hoy-msg">para hoy</span></div>
+      <div class="hoy-barra" id="hoy-barra"></div>
+    </div>
+  </div>
+
+  <div class="filtros">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+    <div class="filtros-der">
+      <button type="button" class="chip fav" id="f-fav" aria-pressed="false">★ Favoritos</button>
+      <input type="search" id="buscar" placeholder="Buscar hábito" aria-label="Buscar hábito">
+    </div>
+  </div>
+
+  <div class="grid" id="lista" aria-live="polite"></div>
+</section>
+
+<!-- ============ TU MES ============ -->
+<section id="mes" class="seccion">
+  <div class="sec-cab">
+    <h2 class="titulo">Tu mes</h2>
+    <div class="mes-nav">
+      <button type="button" id="mes-ant" aria-label="Mes anterior">‹</button>
+      <b id="mes-nombre"></b>
+      <button type="button" id="mes-sig" aria-label="Mes siguiente">›</button>
+    </div>
+  </div>
+
+  <div class="mes-grid">
+    <div class="tarjeta anillo-box">
+      <div class="anillo" id="anillo" role="img" aria-label="Cumplimiento general del mes">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="a-fondo" cx="60" cy="60" r="52"/><circle class="a-valor" id="a-valor" cx="60" cy="60" r="52"/></svg>
+        <div class="a-centro"><b id="a-pct">0%</b><span>cumplido</span></div>
+      </div>
+      <p class="a-sub" id="a-sub"></p>
+    </div>
+
+    <div class="tarjeta cal-box">
+      <h3>Día por día</h3>
+      <div class="cal-sem"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="cal" id="cal"></div>
+      <div class="cal-ley"><span>Menos</span><i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i><span>Más</span></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Mejor racha</span><b id="k-racha">0</b><small>días seguidos</small></div>
+      <div class="kpi"><span>Hábitos al 100 %</span><b id="k-100">0</b><small>este mes</small></div>
+      <div class="kpi"><span>Completados hoy</span><b id="k-hoy">0</b><small id="k-hoy-de">de 0</small></div>
+      <div class="kpi"><span>Mejora</span><b id="k-mejora">—</b><small>contra el mes anterior</small></div>
+    </div>
+  </div>
+
+  <div class="ranks">
+    <div class="tarjeta"><h3>Top hábitos</h3><ul id="top" class="rank"></ul></div>
+    <div class="tarjeta"><h3>Para mejorar</h3><ul id="mejorar" class="rank"></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <span class="logo chico">HÁBITOS<span>+</span></span>
+  <p>Constancia, no perfección. Datos guardados en el servidor local.</p>
+</footer>
+
+<!-- Modal reutilizable -->
+<dialog id="modal" class="modal">
+  <div class="modal-cab"><h2 id="modal-titulo"></h2><button type="button" class="x" id="modal-x" aria-label="Cerrar">×</button></div>
+  <div id="modal-cuerpo"></div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<div id="sin-servidor" class="sin-servidor" hidden>
+  <div class="ss-caja">
+    <h2>No se pudo conectar con el servidor</h2>
+    <p>Hábitos+ guarda los datos con PHP. Para usarla:</p>
+    <ol>
+      <li>Abrí el panel de XAMPP y encendé <b>Apache</b>.</li>
+      <li>Entrá desde el navegador a <code>http://localhost/HABITOS+/</code> (no con doble clic en el archivo).</li>
+    </ol>
+    <p class="ss-det" id="ss-det"></p>
+    <button type="button" class="btn-prim" id="reintentar">Reintentar</button>
+  </div>
+</div>
+
+<script src="js/validators.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

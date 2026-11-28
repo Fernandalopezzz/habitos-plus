@@ -1,0 +1,11 @@
+---
+description: Estilo de código y de textos de Hábitos+
+alwaysApply: true
+---
+
+- Nombres en español, claros y descriptivos: `calcularRacha`, `HabitosService`.
+- Clases en PascalCase. Funciones y variables en camelCase. Constantes de JS en MAYÚSCULAS.
+- Frontend en JavaScript sin frameworks ni librerías externas. Cada archivo de `js/` tiene una responsabilidad: `api.js` habla con el backend, `ui.js` dibuja, `validators.js` valida y `app.js` maneja el estado y los eventos.
+- No agregar dependencias externas ni CDNs. Las tipografías se sirven desde `fonts/` para que la app funcione sin internet.
+- Los mensajes que ve el usuario van en español rioplatense y explican qué hacer.
+- Comentarios solo cuando explican por qué se hace algo, no qué hace el código.

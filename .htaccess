@@ -1,0 +1,4 @@
+# Impide que Apache sirva el archivo de configuración local.
+<Files ".env">
+    Require all denied
+</Files>

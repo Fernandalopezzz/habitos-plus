@@ -1,0 +1,19 @@
+# Configuración local con valores propios de cada máquina
+.env
+
+# Datos reales de la app (se crean solos al usarla)
+api/data/*.json
+api/data/*.roto-*
+
+# Archivos del sistema operativo
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Copias de respaldo y versiones viejas
+_version_anterior/
+*.tgz
+*.zip
+
+# Script para subir el proyecto (no forma parte de la app)
+*.bat

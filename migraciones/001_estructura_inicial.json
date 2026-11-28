@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "categorias": [
+    { "id": "c0", "nombre": "Salud", "color": "#22c55e" },
+    { "id": "c1", "nombre": "Trabajo", "color": "#f97316" },
+    { "id": "c2", "nombre": "Hogar", "color": "#eab308" },
+    { "id": "c3", "nombre": "Bienestar", "color": "#38bdf8" },
+    { "id": "c4", "nombre": "Personal", "color": "#ec4899" },
+    { "id": "c5", "nombre": "Estudio", "color": "#6366f1" }
+  ],
+  "habitos": [],
+  "cumplimientos": []
+}

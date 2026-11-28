@@ -1,0 +1,15 @@
+---
+description: Arquitectura del backend PHP de Hábitos+ (capas y responsabilidades)
+globs: api/**/*.php
+alwaysApply: false
+---
+
+- El backend sigue el orden Routes → Controller → Service → Repository. No saltear capas.
+- Las rutas nuevas se registran en `api/src/routes.php` y apuntan a un método de un controller.
+- Los controllers solo traducen HTTP a llamadas del service. No llevan reglas de negocio.
+- Las reglas de negocio van en `api/src/services/`.
+- Solo los repositories leen o escriben datos, siempre a través de `JsonStore`. Ningún otro archivo abre `habitos.json`.
+- Las rachas se calculan en `api/src/domain/Rachas.php` con funciones puras. No se guardan.
+- Los errores se lanzan con `AppError` y siempre devuelven `{"error": {"codigo", "mensaje", "detalles"}}`.
+- Validar los datos en `api/src/validators/Validadores.php`, aunque el frontend ya los valide.
+- Todo cambio en el backend tiene que pasar `php api/tests/run.php`. Si se agrega una regla, se agrega su test.
